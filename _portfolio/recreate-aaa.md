@@ -8,6 +8,26 @@ link: "https://recreate-aaa.github.io/"
 github: "https://github.com/Recreate-AAA/Recreate-AAA"
 website: "https://recreate-aaa.github.io/"
 stars: "22"
+video: "/images/projects/recreate-aaa.mp4"
+image: "/images/projects/recreate-aaa-poster.jpg"
+image_alt: "Original and recreation side by side, replayed with the same controller input: Elden Ring, GTA VI, NieR:Automata, Assassin's Creed Odyssey"
+links:
+  - label: "play"
+    text: "Elden Ring"
+    url: "https://recreate-aaa.github.io/games/elden/"
+    kind: play
+  - label: "play"
+    text: "Black Myth: Wukong"
+    url: "https://recreate-aaa.github.io/games/wukong/"
+    kind: play
+  - label: "play"
+    text: "NieR:Automata"
+    url: "https://recreate-aaa.github.io/games/nier/"
+    kind: play
+  - label: "announcement"
+    text: "X"
+    url: "https://x.com/CharlieDreemur/status/2127810010839163285"
+    kind: social
 showcase_group: multimodal-intelligence
 badge: "Project Lead"
 date_label: "Aug 2026 – Present"

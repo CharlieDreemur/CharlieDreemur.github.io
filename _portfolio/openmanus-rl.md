@@ -12,6 +12,8 @@ github_repositories:
   - label: "OpenManus-RL"
     url: "https://github.com/OpenManus/OpenManus-RL"
 stars: "62.2K"
+image: "/images/projects/openmanus-rl.jpg"
+image_alt: "A human hand and a robot hand reaching toward each other"
 showcase_group: agent-systems
 badge: "Core Author"
 date_label: "Jan 2025 – Jul 2025"

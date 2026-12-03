@@ -388,14 +388,16 @@
   box-shadow: 0 8px 20px rgba(#14262d, 0.07);
   text-decoration: none !important;
 
-  img {
+  img,
+  video {
     display: block;
     width: 100%;
     height: auto;
     transition: transform 220ms ease;
   }
 
-  &:hover img {
+  &:hover img,
+  &:hover video {
     transform: scale(1.025);
   }
 }
@@ -524,30 +526,59 @@
   margin-top: 0.9rem;
 }
 
-.showcase-card__actions {
+/* Two-part link badges (label | value), shields.io style */
+.link-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
+}
 
-  a {
+.link-badge {
+  --badge-value-bg: #e6e6e6;
+  --badge-value-fg: #333;
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 4px;
+  font-family: Verdana, "DejaVu Sans", $sans-serif;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: filter 150ms ease, transform 150ms ease;
+
+  > span {
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
-    padding: 0.34rem 0.62rem;
-    border: 1px solid var(--global-border-color);
-    border-radius: 999px;
-    color: var(--showcase-accent-strong) !important;
-    background: var(--showcase-soft);
-    font-family: $sans-serif;
-    font-size: 0.68rem;
-    font-weight: 750;
-    text-decoration: none !important;
+    gap: 0.3em;
+    padding: 0.14rem 0.5rem;
+  }
 
-    &:hover {
-      border-color: var(--showcase-accent);
-    }
+  &[href]:hover {
+    filter: brightness(0.9);
+    transform: translateY(-1px);
   }
 }
+
+.link-badge__label {
+  color: #fff;
+  background: #555;
+}
+
+.link-badge__value {
+  color: var(--badge-value-fg);
+  background: var(--badge-value-bg);
+}
+
+.link-badge--paper  { --badge-value-bg: #b31b1b; --badge-value-fg: #fff; }
+.link-badge--venue  { --badge-value-bg: #f6c915; --badge-value-fg: #1d1d1d; }
+.link-badge--code   { --badge-value-bg: #0969da; --badge-value-fg: #fff; }
+.link-badge--web    { --badge-value-bg: #0f6f86; --badge-value-fg: #fff; }
+.link-badge--play   { --badge-value-bg: #2da44e; --badge-value-fg: #fff; }
+.link-badge--social { --badge-value-bg: #111;    --badge-value-fg: #fff; }
+.link-badge--wiki   { --badge-value-bg: #f6b7c5; --badge-value-fg: #333; }
+.link-badge--news,
+.link-badge--plain  { --badge-value-bg: #e6e6e6; --badge-value-fg: #333; }
 
 .showcase-card__date {
   color: var(--global-text-color-light);
@@ -576,7 +607,7 @@ html[data-theme="dark"] {
 
 @include breakpoint(max-width $medium) {
   .showcase-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .showcase-rail {
@@ -633,11 +664,13 @@ html[data-theme="dark"] {
     min-height: 0;
     margin-top: 0.8rem;
 
-    img {
+    img,
+    video {
       height: auto;
       min-height: 0;
       max-height: 15rem;
       aspect-ratio: 16 / 9;
+      object-fit: contain;
     }
   }
 

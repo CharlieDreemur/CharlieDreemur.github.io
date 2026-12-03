@@ -8,6 +8,8 @@ link: "https://arxiv.org/abs/2510.25092"
 paperurl: "https://arxiv.org/abs/2510.25092"
 github: "https://github.com/ulab-uiuc/SeeingEye"
 stars: "11"
+image: "/images/publications/seeingeye.png"
+image_alt: "SeeingEye translator and text reasoning agent information flow"
 showcase_group: multimodal-intelligence
 badge: "Research Project"
 date_label: "2025 – 2026"

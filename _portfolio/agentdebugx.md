@@ -8,6 +8,12 @@ github: "https://github.com/AgentDebugX/AgentDebugX"
 website: "https://www.agentdebugx.com/"
 paperurl: "https://arxiv.org/abs/2607.18754"
 stars: "100"
+image: "/images/publications/agentdebug.png"
+image_alt: "AgentDebug robot holding a magnifying glass, with memory, plan, reflect and action modules"
+links:
+  - label: "EMNLP 2026"
+    text: "System Demo"
+    kind: venue
 showcase_group: agent-systems
 badge: "Project Lead"
 date_label: "Aug 2026 – Present"

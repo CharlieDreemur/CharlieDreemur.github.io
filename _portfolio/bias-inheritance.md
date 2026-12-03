@@ -8,6 +8,12 @@ link: "https://arxiv.org/abs/2502.04419"
 paperurl: "https://arxiv.org/abs/2502.04419"
 github: "https://github.com/MiaomiaoLi2/bias-inheritance"
 stars: "3"
+image: "/images/publications/bias-inheritance.png"
+image_alt: "Bias inheritance research pipeline from synthetic data to downstream mitigation"
+links:
+  - label: "ACL 2026"
+    text: "Oral"
+    kind: venue
 showcase_group: responsible-ai
 badge: "Researcher"
 date_label: "Nov 2024 – Feb 2025"

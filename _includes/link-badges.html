@@ -1,0 +1,36 @@
+{% comment %}
+  Two-part link badges (label | value), shields.io style.
+  Standard links come from front matter (paperurl, github / github_repositories, website);
+  extra ones come from a `links` list: { label, text, url, kind }.
+  kind picks the value colour: paper, venue, code, web, play, news, social, wiki, plain.
+  include.details_url adds a single-part "Details" badge at the end.
+{% endcomment %}
+{% assign item = include.item %}
+<div class="link-badges">
+  {% if item.paperurl %}
+    {% if item.paperurl contains "arxiv.org" %}{% assign paper_value = "arXiv" %}{% else %}{% assign paper_value = "PDF" %}{% endif %}
+    <a class="link-badge link-badge--paper" href="{{ item.paperurl }}"><span class="link-badge__label">paper</span><span class="link-badge__value">{{ paper_value }}</span></a>
+  {% endif %}
+  {% for link in item.links %}{% if link.kind == "venue" %}
+    {% if link.url %}<a class="link-badge link-badge--venue" href="{{ link.url }}">{% else %}<span class="link-badge link-badge--venue">{% endif %}<span class="link-badge__label">{{ link.label }}</span><span class="link-badge__value">{{ link.text }}</span>{% if link.url %}</a>{% else %}</span>{% endif %}
+  {% endif %}{% endfor %}
+  {% if item.github_repositories %}
+    {% for repository in item.github_repositories %}
+      <a class="link-badge link-badge--code" href="{{ repository.url }}"><span class="link-badge__label"><i class="fab fa-github" aria-hidden="true"></i> code</span><span class="link-badge__value">{{ repository.label }}</span></a>
+    {% endfor %}
+  {% elsif item.github %}
+    <a class="link-badge link-badge--code" href="{{ item.github }}"><span class="link-badge__label"><i class="fab fa-github" aria-hidden="true"></i> code</span><span class="link-badge__value">GitHub</span></a>
+  {% elsif item.link and item.link contains "github.com" %}
+    <a class="link-badge link-badge--code" href="{{ item.link }}"><span class="link-badge__label"><i class="fab fa-github" aria-hidden="true"></i> code</span><span class="link-badge__value">GitHub</span></a>
+  {% endif %}
+  {% if item.website %}
+    {% assign website_host = item.website | remove_first: "https://" | remove_first: "http://" | remove_first: "www." | split: "/" | first %}
+    <a class="link-badge link-badge--web" href="{{ item.website }}"><span class="link-badge__label">website</span><span class="link-badge__value">{{ website_host }}</span></a>
+  {% endif %}
+  {% for link in item.links %}{% unless link.kind == "venue" %}
+    <a class="link-badge link-badge--{{ link.kind | default: 'news' }}" href="{{ link.url }}"><span class="link-badge__label">{{ link.label }}</span><span class="link-badge__value">{{ link.text }}</span></a>
+  {% endunless %}{% endfor %}
+  {% if include.details_url %}
+    <a class="link-badge link-badge--plain" href="{{ include.details_url }}"><span class="link-badge__value">Details</span></a>
+  {% endif %}
+</div>

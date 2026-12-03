@@ -85,7 +85,7 @@
 
           <div class="showcase-card-list">
             {% for item in group_items %}
-              <article class="showcase-card{% if item.image %} showcase-card--with-media{% endif %}">
+              <article class="showcase-card{% if item.image or item.video %} showcase-card--with-media{% endif %}">
                 <div class="showcase-card__topline">
                   <div>
                     {% if item.badge %}<span class="showcase-card__badge">{{ item.badge }}</span>{% endif %}
@@ -106,10 +106,14 @@
                   </div>
                 </div>
 
-                {% if item.image %}
+                {% if item.image or item.video %}
                   {% assign media_url = item.paperurl | default: item.link | default: item.url %}
                   <a class="showcase-card__media" href="{{ media_url }}" aria-label="View {{ item.title }}">
-                    <img src="{{ base_path }}{{ item.image }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy">
+                    {% if item.video %}
+                      <video src="{{ base_path }}{{ item.video }}"{% if item.image %} poster="{{ base_path }}{{ item.image }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="{{ item.image_alt | default: item.title }}"></video>
+                    {% else %}
+                      <img src="{{ base_path }}{{ item.image }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy">
+                    {% endif %}
                   </a>
                 {% endif %}
 
@@ -130,26 +134,12 @@
                 {% endif %}
 
                 <div class="showcase-card__footer">
-                  <div class="showcase-card__actions">
-                    {% if item.paperurl %}
-                      <a href="{{ item.paperurl }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>
-                    {% endif %}
-                    {% if item.github_repositories %}
-                      {% for repository in item.github_repositories %}
-                        <a href="{{ repository.url }}"><i class="fab fa-github" aria-hidden="true"></i> {{ repository.label }}</a>
-                      {% endfor %}
-                    {% elsif item.github %}
-                      <a href="{{ item.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-                    {% elsif item.link and item.link contains "github.com" %}
-                      <a href="{{ item.link }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-                    {% endif %}
-                    {% if item.website %}
-                      <a href="{{ item.website }}"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Website</a>
-                    {% endif %}
-                    {% if page.collection_name != "portfolio" %}
-                      <a href="{{ base_path }}{{ item.url }}"><i class="fas fa-arrow-right" aria-hidden="true"></i> Details</a>
-                    {% endif %}
-                  </div>
+                  {% if page.collection_name != "portfolio" %}
+                    {% capture details_url %}{{ base_path }}{{ item.url }}{% endcapture %}
+                  {% else %}
+                    {% assign details_url = nil %}
+                  {% endif %}
+                  {% include link-badges.html item=item details_url=details_url %}
                   {% if page.collection_name == "portfolio" and item.date_label %}
                     <span class="showcase-card__date"><i class="far fa-calendar-alt" aria-hidden="true"></i> {{ item.date_label }}</span>
                   {% endif %}
@@ -162,3 +152,12 @@
     {% endfor %}
   </div>
 </div>
+
+<script>
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".showcase-card__media video").forEach(function (video) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    });
+  }
+</script>
