@@ -7,23 +7,13 @@ date: 2026-12-01
 link: "https://recreate-aaa.github.io/"
 github: "https://github.com/Recreate-AAA/Recreate-AAA"
 website: "https://recreate-aaa.github.io/"
-stars: "22"
+stars: "84"
+x_post: "https://x.com/CharlieDreemur/status/2127810010839163285"
+x_views: "100K+"
 video: "/images/projects/recreate-aaa.mp4"
 image: "/images/projects/recreate-aaa-poster.jpg"
 image_alt: "Original and recreation side by side, replayed with the same controller input: Elden Ring, GTA VI, NieR:Automata, Assassin's Creed Odyssey"
 links:
-  - label: "play"
-    text: "Elden Ring"
-    url: "https://recreate-aaa.github.io/games/elden/"
-    kind: play
-  - label: "play"
-    text: "Black Myth: Wukong"
-    url: "https://recreate-aaa.github.io/games/wukong/"
-    kind: play
-  - label: "play"
-    text: "NieR:Automata"
-    url: "https://recreate-aaa.github.io/games/nier/"
-    kind: play
   - label: "announcement"
     text: "X"
     url: "https://x.com/CharlieDreemur/status/2127810010839163285"
@@ -42,6 +32,6 @@ Recreate-AAA is an open-source workflow in which coding agents rebuild a game fr
 
 Only the agent workflow is open source. No game is decompiled, and no original game files, code or assets are used.
 
-I lead the project.
+I lead the project. The launch post on X drew **100K+ views**.
 
 [Project website](https://recreate-aaa.github.io/) · [GitHub repository](https://github.com/Recreate-AAA/Recreate-AAA) · [Announcement on X](https://x.com/CharlieDreemur/status/2127810010839163285)

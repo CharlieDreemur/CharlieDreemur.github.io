@@ -1,0 +1,71 @@
+{% comment %}
+  One card on a showcase page (Projects, Publications). Takes include.item;
+  page.collection_name, page.showcase.highlight_author and base_path come from the calling page.
+{% endcomment %}
+{% assign item = include.item %}
+<article class="showcase-card{% if item.image or item.video %} showcase-card--with-media{% endif %}">
+  <div class="showcase-card__topline">
+    <div>
+      {% if item.badge %}<span class="showcase-card__badge">{{ item.badge }}</span>{% endif %}
+      <h3>{{ item.title }}</h3>
+    </div>
+    <div class="showcase-card__signals">
+      {% if item.x_views %}
+        <a class="showcase-card__reach" href="{{ item.x_post }}" aria-label="Open the {{ item.title }} launch post on X with {{ item.x_views }} views">
+          <i class="fab fa-x-twitter" aria-hidden="true"></i>
+          {{ item.x_views }} views
+        </a>
+      {% endif %}
+      {% if item.stars %}
+        <a class="showcase-card__stars" href="{{ item.github }}" aria-label="Open {{ item.title }} repository with {{ item.stars }} GitHub stars">
+          <i class="fas fa-star" aria-hidden="true"></i>
+          {{ item.stars }} stars
+        </a>
+      {% endif %}
+      {% unless page.collection_name == "portfolio" %}
+        {% if item.date_label or item.venue %}
+          <span class="showcase-card__meta">{{ item.date_label | default: item.venue }}</span>
+        {% endif %}
+      {% endunless %}
+    </div>
+  </div>
+
+  {% if item.image or item.video %}
+    {% assign media_url = item.paperurl | default: item.link | default: item.url %}
+    <a class="showcase-card__media" href="{{ media_url }}" aria-label="View {{ item.title }}">
+      {% if item.video %}
+        <video src="{{ base_path }}{{ item.video }}"{% if item.image %} poster="{{ base_path }}{{ item.image }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="{{ item.image_alt | default: item.title }}"></video>
+      {% else %}
+        <img src="{{ base_path }}{{ item.image }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy">
+      {% endif %}
+    </a>
+  {% endif %}
+
+  {% if item.authors %}
+    {% assign author_line = item.authors %}
+    {% if page.showcase.highlight_author %}
+      {% capture highlighted_author %}<strong>{{ page.showcase.highlight_author }}</strong>{% endcapture %}
+      {% assign author_line = author_line | replace: page.showcase.highlight_author, highlighted_author %}
+    {% endif %}
+    <p class="showcase-card__authors">{{ author_line }}</p>
+  {% endif %}
+  <p class="showcase-card__summary">{{ item.excerpt | strip_html }}</p>
+
+  {% if item.tags %}
+    <ul class="showcase-tags" aria-label="Topics">
+      {% for tag in item.tags %}<li>{{ tag }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  <div class="showcase-card__footer">
+    {% if page.collection_name != "portfolio" %}
+      {% capture details_url %}{{ base_path }}{{ item.url }}{% endcapture %}
+    {% else %}
+      {% assign details_url = nil %}
+    {% endif %}
+    {% include link-badges.html item=item details_url=details_url %}
+    {% if page.collection_name == "portfolio" and item.date_label %}
+      <span class="showcase-card__date"><i class="far fa-calendar-alt" aria-hidden="true"></i> {{ item.date_label }}</span>
+    {% endif %}
+  </div>
+</article>

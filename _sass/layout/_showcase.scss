@@ -51,7 +51,7 @@
   p {
     max-width: 46rem;
     margin: 0;
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
     font-size: 1rem;
     line-height: 1.65;
   }
@@ -149,7 +149,7 @@
   small {
     display: block;
     margin-top: 0.42rem;
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
     font-family: $sans-serif;
     font-size: 0.72rem;
     line-height: 1.45;
@@ -196,7 +196,7 @@
 
   > h2 {
     margin: 0 0 0.7rem;
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
     font-family: $sans-serif-narrow;
     font-size: 0.72rem;
     font-weight: 800;
@@ -263,7 +263,7 @@
   }
 
   span {
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
     font-family: $sans-serif;
     font-size: 0.64rem;
     font-weight: 800;
@@ -321,7 +321,7 @@
   span:not(.showcase-group__marker) {
     display: block;
     margin-top: 0.25rem;
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
     font-size: 0.84rem;
     line-height: 1.5;
   }
@@ -435,7 +435,8 @@
   max-width: 44%;
 }
 
-.showcase-card__stars {
+.showcase-card__stars,
+.showcase-card__reach {
   display: inline-flex;
   align-items: center;
   gap: 0.36rem;
@@ -461,6 +462,22 @@
   }
 }
 
+/* Views of the launch post on X: a solid pill, so it reads before the star count. */
+.showcase-card__reach {
+  border-color: #111;
+  color: #fff !important;
+  background: #111;
+
+  i {
+    color: currentColor;
+  }
+
+  &:hover {
+    border-color: #333;
+    background: #333;
+  }
+}
+
 .showcase-card__meta {
   flex: 0 0 auto;
   max-width: 100%;
@@ -479,13 +496,12 @@
 .showcase-card__authors,
 .showcase-card__summary {
   margin: 0.65rem 0 0;
-  color: var(--global-text-color-light);
+  color: var(--global-text-color);
   font-size: 0.84rem;
   line-height: 1.62;
 }
 
 .showcase-card__authors {
-  color: var(--global-text-color);
   font-size: 0.76rem;
 
   strong {
@@ -581,7 +597,7 @@
 .link-badge--plain  { --badge-value-bg: #e6e6e6; --badge-value-fg: #333; }
 
 .showcase-card__date {
-  color: var(--global-text-color-light);
+  color: var(--global-text-color);
   font-family: $sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
@@ -602,6 +618,17 @@ html[data-theme="dark"] {
   .showcase-card__stars {
     color: #ffe28a !important;
     background: rgba(#ffd95a, 0.1);
+  }
+
+  .showcase-card__reach {
+    border-color: #f3f3f3;
+    color: #111 !important;
+    background: #f3f3f3;
+
+    &:hover {
+      border-color: #fff;
+      background: #fff;
+    }
   }
 }
 
